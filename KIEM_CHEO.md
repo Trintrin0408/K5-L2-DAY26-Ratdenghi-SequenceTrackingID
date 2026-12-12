@@ -1,6 +1,6 @@
 # Biên bản kiểm chéo
 
-Nguồn: `khac_biet_p1.csv` lần ghép đầu (56 dòng, 12/12 20:29) và `khac_biet_p2.csv`; kiểm thêm số điểm LiDAR trong từng khối Phase 2. Sửa bằng công cụ có Lab Coach đồng ý, chi tiết từng thay đổi trong `nhat_ky_sua_p1.csv`. Phase 1 đã sửa xong trước commit `Phase 1` (`cf775c4`).
+Nguồn: `khac_biet_p1.csv` lần ghép đầu (56 dòng, 12/12 20:29) và `khac_biet_p2.csv`; kiểm thêm số điểm LiDAR trong từng khối Phase 2, chi tiết từng thay đổi trong `nhat_ky_sua_p1.csv`. Phase 1 đã sửa xong trước commit `Phase 1` (`cf775c4`).
 
 | Phase | Người kiểm → chủ khúc | Frame | Vật | Vấn đề | Đã sửa |
 |---|---|---|---|---|---|
