@@ -12,11 +12,11 @@ Số thứ tự (`STT`) trong bảng này phải khớp với tên tệp cá nh�
 
 | STT | Họ tên | MSSV | Email | Khúc (frame) | Vai trò |
 | --: | ------ | ---- | ----- | ------------ | ------- |
-|   1 | Vũ Tuyết Trinh | 2A202603164 | ... | 0–3   | Trưởng nhóm |
-|   2 | Lương Hoàng Bảo Trân | 2A202603077 | ... | 3–7   | Giữ guideline + Viết báo cáo nhóm |
-|   3 | Nguyễn Anh Tiến | 2A202603120 | ... | 7–11  | Giữ sổ ID |
-|   4 | Nguyễn Thị Ngọc Mai | 2A202603188 | ... | 11–16 | QC (Phase 1 khúc 11–16 do Trinh gán thay, xem phần Cá nhân) |
-|   5 | Lê Trung Sang | 2A202603125 | ... | 16–24 | Kiểm hướng & kích thước |
+|   1 | Vũ Tuyết Trinh | 2A202603164 | (không công khai) | 0–3   | Trưởng nhóm |
+|   2 | Lương Hoàng Bảo Trân | 2A202603077 | (không công khai) | 3–7   | Giữ guideline + Viết báo cáo nhóm |
+|   3 | Nguyễn Anh Tiến | 2A202603120 | (không công khai) | 7–11  | Giữ sổ ID |
+|   4 | Nguyễn Thị Ngọc Mai | 2A202603188 | (không công khai) | 11–16 | QC (Phase 1 khúc 11–16 do Trinh gán thay, xem phần Cá nhân) |
+|   5 | Lê Trung Sang | 2A202603125 | (không công khai) | 16–24 | Kiểm hướng & kích thước |
 
 ## Cá nhân
 
