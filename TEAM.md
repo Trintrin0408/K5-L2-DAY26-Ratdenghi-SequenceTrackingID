@@ -2,9 +2,9 @@
 
 ## Thông tin nhóm
 
-- Tên nhóm:
-- Lớp / Level:
-- Repo nhóm: `K5-<Level>-DAY26-<TenNhom>-SequenceTrackingID`
+- Tên nhóm: Ratdenghi
+- Lớp / Level: L2
+- Repo nhóm: `K5-L2-DAY26-Ratdenghi-SequenceTrackingID`
 
 ## Thành viên
 
@@ -12,25 +12,42 @@ Số thứ tự (`STT`) trong bảng này phải khớp với tên tệp cá nh�
 
 | STT | Họ tên | MSSV | Email | Khúc (frame) | Vai trò |
 | --: | ------ | ---- | ----- | ------------ | ------- |
-|   1 | ...    | ...  | ...   | 0–4          | Trưởng nhóm |
-|   2 | ...    | ...  | ...   | 4–9          | Giữ guideline |
-|   3 | ...    | ...  | ...   | 9–15         | Giữ sổ ID |
-|   4 | ...    | ...  | ...   | 15–24        | QC (kiêm viết báo cáo & kiểm hướng/kích thước nếu nhóm 4) |
-
-*(Nếu nhóm 5 hoặc 6 người, thêm dòng 5, 6 và cập nhật cột `Khúc (frame)` đúng theo bảng chia khúc trong `PHOI_HOP.md`.)*
+|   1 | Vũ Tuyết Trinh | 2A202603164 | ... | 0–3   | Trưởng nhóm |
+|   2 | Trân  | ... | ... | 3–7   | Giữ guideline + Viết báo cáo nhóm |
+|   3 | Tiến  | ... | ... | 7–11  | Giữ sổ ID |
+|   4 | Mai   | ... | ... | 11–16 | QC |
+|   5 | Sang  | ... | ... | 16–24 | Kiểm hướng & kích thước |
 
 ## Cá nhân
 
-Mỗi thành viên đồng thời tạo một báo cáo riêng trong `report/team/` theo dạng:
+Mỗi thành viên có báo cáo riêng trong `report/team/` (tên tệp dạng MSSV_HoTen.md, không dấu). Phần đóng góp dưới đây điền ở cuối buổi.
 
-```text
-report/team/<MSSV>_<HoTen>.md
-```
+### Vũ Tuyết Trinh - 2A202603164
 
-Ví dụ: `report/team/20241234_NguyenVanAn.md`.
+- **STT & khúc phụ trách:** 1, frame 0–3
+- **Vai trò & phần việc cụ thể:** Trưởng nhóm: dựng repo, `TEAM.md`, ghép tệp, chạy `kiem_tra.py`, push, nộp form Phase 1.
+- **Bằng chứng:** `nop_bai/p1/goc/1.json`, `nop_bai/p2/goc/1.json`
 
-### <HoVaTen>-<MSSV>
+### Trân
 
-- **STT & khúc phụ trách:** ...
-- **Vai trò & phần việc cụ thể:** ...
-- **Bằng chứng:** `nop_bai/p1/goc/<số>.json`, `nop_bai/p2/goc/<số>.json`, các dòng đã ghi trong `QUYET_DINH.md` / `KIEM_CHEO.md` / `SO_ID.csv`.
+- **STT & khúc phụ trách:** 2, frame 3–7
+- **Vai trò & phần việc cụ thể:** Giữ guideline (`QUYET_DINH.md`) và viết báo cáo nhóm (`report/team/group_report.md`).
+- **Bằng chứng:** `nop_bai/p1/goc/2.json`, `nop_bai/p2/goc/2.json`, `QUYET_DINH.md`
+
+### Tiến
+
+- **STT & khúc phụ trách:** 3, frame 7–11
+- **Vai trò & phần việc cụ thể:** Giữ sổ ID (`SO_ID.csv`), cấp `gid` cho cả nhóm ở Phase 2.
+- **Bằng chứng:** `nop_bai/p1/goc/3.json`, `nop_bai/p2/goc/3.json`, `SO_ID.csv`
+
+### Mai
+
+- **STT & khúc phụ trách:** 4, frame 11–16
+- **Vai trò & phần việc cụ thể:** QC: tổng hợp biên bản kiểm chéo (`KIEM_CHEO.md`).
+- **Bằng chứng:** `nop_bai/p1/goc/4.json`, `nop_bai/p2/goc/4.json`, `KIEM_CHEO.md`
+
+### Sang
+
+- **STT & khúc phụ trách:** 5, frame 16–24
+- **Vai trò & phần việc cụ thể:** Kiểm hướng & kích thước ở frame gối và trong `khac_biet*.csv`.
+- **Bằng chứng:** `nop_bai/p1/goc/5.json`, `nop_bai/p2/goc/5.json`

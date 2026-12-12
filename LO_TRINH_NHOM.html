@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Lộ trình nhóm Day 26</title>
+<meta name="claude:search" content="Lộ trình làm bài lab gán cuboid 3D và tracking theo nhóm 5 người trong 240 phút. Mỗi người có một tuyến màu riêng chạy qua các mốc thời gian, kèm danh sách việc cần đánh dấu, lệnh cần chạy và mẫu tin nhắn. Có thể lọc để xem riêng việc của từng người. Giống bảng phân công, timeline dạng sơ đồ tàu điện.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1116);--ink:light-dark(#111418,#eceef2);--mut:light-dark(#5b6270,#9aa2b1);--line:light-dark(#e3e6eb,#252b35);--soft:light-dark(#f4f6f9,#161b23);
+--c1:#e6261f;--c2:#0a5cff;--c3:#ffb400;--c4:#00a05a;--c5:light-dark(#111418,#d9dde4)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(32px,5vw,52px);line-height:1.05;font-weight:800;margin:0 0 12px}
+h2{font-size:clamp(24px,3vw,32px);line-height:1.1;font-weight:800;margin:0 0 8px}
+h3{font-size:20px;margin:0}
+p{margin:0 0 12px;max-width:70ch}
+.lede{font-size:18px;color:var(--mut)}
+code{font-size:.9em;background:var(--soft);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+pre{overflow-x:auto;background:var(--soft);padding:12px 14px;border-radius:8px;margin:0;font-size:14px;line-height:1.5}
+.scroll{overflow-x:auto}
+nav.who{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 0}
+nav.who button{font:600 15px Figtree,sans-serif;min-height:44px;padding:0 16px;border-radius:22px;border:2px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;display:flex;align-items:center;gap:8px}
+nav.who button[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--c2);outline-offset:2px}
+.dot{width:14px;height:14px;border-radius:50%;flex:none;border:3px solid var(--bg);box-shadow:0 0 0 2px currentColor;background:var(--bg)}
+/* lanes */
+.lanes{display:grid;grid-template-columns:150px 20fr 20fr 70fr 20fr 10fr 60fr 25fr 15fr;min-width:1100px;margin-top:28px}
+.lh{font-size:13px;color:var(--mut);padding:0 8px 10px;border-left:1px solid var(--line)}
+.lh b{display:block;color:var(--ink);font-size:15px}
+.ln{padding:14px 10px 14px 0;font-size:14px;line-height:1.25;display:flex;flex-direction:column;justify-content:center}
+.ln b{font-size:16px}
+.lc{position:relative;padding:26px 8px 12px;font-size:13px;line-height:1.3;border-left:1px solid var(--line)}
+.lc::before{content:"";position:absolute;left:0;right:0;top:9px;height:7px;background:var(--k)}
+.lc::after{content:"";position:absolute;left:-6px;top:5px;width:15px;height:15px;border-radius:50%;background:var(--bg);border:3px solid var(--k)}
+.lc.rest::before{background:repeating-linear-gradient(90deg,var(--line) 0 6px,transparent 6px 10px)}
+.lc.rest::after{display:none}
+.row-dim{opacity:.22}
+/* frame bar */
+.fb{display:grid;grid-template-columns:repeat(25,minmax(0,1fr));gap:2px;margin:16px 0 6px}
+.fb div{height:34px;border-radius:3px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;color:#fff}
+.fb .y{color:#111}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--mut)}
+.legend span{display:flex;align-items:center;gap:6px}
+.sw{width:12px;height:12px;border-radius:2px;display:inline-block}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:24px;align-items:start}
+/* phases */
+.ph{border-top:1px solid var(--line)}
+.phh{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;margin-bottom:6px}
+.phh .t{font-size:15px;color:var(--mut);font-weight:600}
+.moc{font-weight:600;margin:0 0 18px}
+.moc::before{content:"Mốc: ";color:var(--c1)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.card{background:var(--soft);border-radius:10px;padding:16px 18px;border-top:6px solid var(--k)}
+.card h4{margin:0 0 8px;font-size:16px;display:flex;gap:8px;align-items:center}
+.card h4 small{color:var(--mut);font-weight:400}
+ul.t{list-style:none;margin:0;padding:0}
+ul.t li{margin:0 0 8px}
+ul.t label{display:flex;gap:10px;align-items:flex-start;cursor:pointer}
+ul.t input{width:20px;height:20px;margin:2px 0 0;flex:none;accent-color:var(--k)}
+ul.t input:checked+span{color:var(--mut);text-decoration:line-through}
+.cmd{margin-top:16px}
+.cmdh{display:flex;justify-content:space-between;align-items:center;margin:0 0 6px;font-size:14px;font-weight:600}
+.cp{font:600 14px Figtree,sans-serif;min-height:36px;padding:0 14px;border-radius:18px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.rules{counter-reset:r;list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:12px 28px}
+.rules li{padding-left:44px;position:relative;min-height:32px}
+.rules li::before{counter-increment:r;content:counter(r);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;background:var(--c1);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:var(--mut);font-weight:600}
+.note{font-size:14px;color:var(--mut)}
+.dark{background:light-dark(#111418,#05070a);color:#eceef2}
+.dark .note{color:#9aa2b1}
+.dark pre{background:#1d232d;color:#eceef2}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band">
+<div class="in">
+<h1>Lộ trình nhóm Day 26</h1>
+<p class="lede">5 người · 240 phút · CVAT 2.81.0. Mọi việc đã chia sẵn đến từng phút: ai làm gì, lúc nào, nộp tệp nào. Không ai phải tự quyết định thêm. Gặp việc ngoài lộ trình thì làm theo phần "Luật chung" ở cuối trang.</p>
+<nav class="who" id="who" aria-label="Xem việc của"></nav>
+<div class="scroll"><div class="lanes" id="lanes"></div></div>
+</div>
+</header>
+
+<section class="band ph" id="khuc">
+<div class="in grid2">
+<div>
+<h2>Khúc frame và chỗ nối</h2>
+<p>Khúc kề nhau gối đúng 1 frame (3, 7, 11, 16). Ở frame gối, cả hai người đều gán, và khối của hai người phải khớp nhau.</p>
+<div class="fb" id="fb"></div>
+<div class="legend" id="lg"></div>
+</div>
+<div>
+<h2>Ai kiểm ai, ai trao gid cho ai</h2>
+<table class="stack">
+<thead><tr><th>Người</th><th>So frame gối với</th><th>Đổi chéo: kiểm khúc của</th><th>Nhận gid ở frame gối từ</th></tr></thead>
+<tbody id="pairs"></tbody>
+</table>
+</div>
+</div>
+</section>
+
+<main id="phases"></main>
+
+<section class="band ph" id="tukiem">
+<div class="in">
+<h2>Tự kiểm trước khi lưu vào goc/</h2>
+<p>Ai cũng làm đủ 8 bước này cho khúc của mình, ở phút 95 (Phase 1) và phút 185 (Phase 2). Điểm cá nhân chấm trên bản trong <code>goc/</code>, và bản đó lưu xong thì không được sửa nữa.</p>
+<ul class="t" id="ck"></ul>
+</div>
+</section>
+
+<section class="band dark" id="mau">
+<div class="in">
+<h2>Mẫu tin nhắn trong nhóm chat</h2>
+<p class="note">Gửi đúng mẫu để chủ sổ chép thẳng vào sổ, không phải hỏi lại.</p>
+<div class="grid2" id="msgs"></div>
+</div>
+</section>
+
+<section class="band" id="luat">
+<div class="in">
+<h2>Luật chung, không bàn lại</h2>
+<ol class="rules" id="rules"></ol>
+<p class="note" style="margin-top:24px">Lệnh viết cho Windows PowerShell. Trên macOS/Linux, thay <code>python</code> bằng <code>python3</code> và <code>Copy-Item</code> bằng <code>cp</code>. Ô đánh dấu chỉ lưu trên trình duyệt của bạn.</p>
+</div>
+</section>
+
+<script>
+{
+const P=[
+ {n:1,t:'Trinh',v:'Trưởng nhóm',k:'0–3',c:'var(--c1)',s:'TEAM.md, repo, ghép, kiem_tra, push, form'},
+ {n:2,t:'Trân',v:'Giữ guideline + Viết báo cáo nhóm',k:'3–7',c:'var(--c2)',s:'QUYET_DINH.md, group_report.md'},
+ {n:3,t:'Tiến',v:'Giữ sổ ID',k:'7–11',c:'var(--c3)',s:'SO_ID.csv'},
+ {n:4,t:'Mai',v:'QC',k:'11–16',c:'var(--c4)',s:'KIEM_CHEO.md'},
+ {n:5,t:'Sang',v:'Kiểm hướng & kích thước',k:'16–24',c:'var(--c5)',s:'Lệch >15% / >15° ở frame gối và khac_biet*.csv'}
+];
+const own=k=>`<code>nop_bai/p${k}</code>`;
+const G1='python tools/ghep.py nop_bai/p1/1.json nop_bai/p1/2.json nop_bai/p1/3.json nop_bai/p1/4.json nop_bai/p1/5.json --goc cvat/d26_nhom_backup.zip --ra nhom_p1.zip --bao-cao khac_biet_p1.csv';
+const G2='python tools/ghep.py nop_bai/p2/1.json nop_bai/p2/2.json nop_bai/p2/3.json nop_bai/p2/4.json nop_bai/p2/5.json --goc cvat/d26_nhom_backup.zip --ra nhom_p2.zip --bao-cao khac_biet_p2.csv --track';
+
+const PH=[
+{id:'chuan-bi',t:'0–20',n:'Chuẩn bị',moc:'phút 20 repo nhóm có TEAM.md và 3 sổ ở gốc; cả 5 người mở được task P1.',
+ L:['Fork · TEAM.md · 3 sổ','Tạo P1 · đọc guideline','Tạo P1 · đọc Tracking','Tạo P1 · đọc Rubric','Tạo P1 · chép bảng kích thước'],
+ all:['Bật Docker, chạy CVAT 2.81.0, mở <code>http://localhost:8080</code>. Kiểm tra tên tài khoản → About ghi 2.81.0. Sai phiên bản hoặc lỗi backup thì báo Coach ngay, không tự xử lý quá 5 phút.',
+  'Tasks → + → Create from backup → chọn <code>cvat/d26_nhom_backup.zip</code>. Đổi tên task <code>d26v2-nhom-25</code> thành <code>P1</code>.',
+  'Mở job: thấy point cloud, ảnh camera, 5 lớp, frame chạy 0–24, chưa có khối nào.'],
+ p:[['Fork repo đề, đặt tên <code>K5-&lt;Level&gt;-DAY26-&lt;TenNhom&gt;-SequenceTrackingID</code>, để Public.',
+   'Settings → Collaborators: mời 4 người. Gửi link repo vào nhóm chat trước phút 8.',
+   'Chép <code>mau/QUYET_DINH.md</code>, <code>mau/SO_ID.csv</code>, <code>mau/KIEM_CHEO.md</code> ra thư mục gốc.',
+   'Điền <code>TEAM.md</code>: tên nhóm, lớp, 5 dòng thành viên đúng STT, khúc và vai như trang này.',
+   'Commit lời nhắn <code>Khung nhom</code>, push trước phút 15, báo cả nhóm clone.'],
+  ['Nhận lời mời, clone repo nhóm bằng HTTPS.','Đọc kỹ toàn bộ <code>GUIDELINE.md</code>: bạn là người chốt mọi ca khó trong buổi.'],
+  ['Nhận lời mời, clone repo nhóm bằng HTTPS.','Đọc mục 4 (Tracking) của <code>GUIDELINE.md</code> và mục 4 của <code>PHOI_HOP.md</code>: bạn cấp gid cho cả nhóm.'],
+  ['Nhận lời mời, clone repo nhóm bằng HTTPS.','Đọc <code>RUBRIC.md</code> và checklist trong <code>SUBMISSION.md</code>: bạn giữ biên bản kiểm chéo và nhắc các điều kiện trừ điểm.'],
+  ['Nhận lời mời, clone repo nhóm bằng HTTPS.','Chép bảng kích thước tham khảo ra giấy: Car 4×1,8×1,5 · Van 4,8×1,9×2 · Truck từ 6×2,3×2,8 · Pedestrian 0,6×0,6×1,75 · Cyclist 1,8×0,7×1,7. Ngưỡng lệch: 15% và 15°.']]},
+{id:'hieu-chinh',t:'20–40',n:'Hiệu chỉnh frame 0 và 12',moc:'phút 40 QUYET_DINH.md đã push, cả nhóm thống nhất số vật và lớp ở frame 0 và 12.',
+ L:['Gán f0, f12 · bấm giờ','Điều phối so · ghi QUYET_DINH','Gán f0, f12 · ghi mô tả vật','Gán f0, f12 · đếm bất đồng','Gán f0, f12 · soi kích thước'],
+ all:['Phút 20–30: tự gán frame 0 và 12 trong P1, không nhìn máy người khác.',
+  'Phút 30–40: đọc cho cả nhóm số vật, lớp, hướng của từng khối khi người 2 gọi tên.',
+  'Không cần xóa khối frame 0 và 12 nằm ngoài khúc của mình; <code>ghep.py</code> tự lọc.'],
+ p:[['Bấm giờ: phút 30 bắt đầu so, phút 40 dừng dù còn tranh cãi; người 2 chốt nốt.'],
+  ['Phút 30: gọi lần lượt từ Trinh đến Sang đọc số vật ở frame 0, rồi frame 12. So lớp, hướng, kích thước.',
+   'Mỗi chỗ khác ghi 1 dòng vào <code>QUYET_DINH.md</code>: Frame, vật | Câu hỏi | Đã chốt | Người ghi.',
+   'Thứ tự chốt: guideline → xem lại ảnh và point cloud → biểu quyết → bạn chốt. Mỗi ca tối đa 2 phút.',
+   'Commit chỉ <code>QUYET_DINH.md</code>, push trước phút 40.'],
+  ['Ghi nháp mô tả (lớp, màu, vị trí) của từng vật ở frame 0 để làm cột <code>mo_ta</code> trong SO_ID về sau.'],
+  ['Ghi số vật mỗi người gán ở frame 0 và 12 trước khi chốt, và số chỗ khác nhau. Gửi người 2 làm số liệu "trước" cho báo cáo.'],
+  ['Khi so, chỉ ra khối nào lệch quá 15% so với bảng kích thước, hoặc hướng lệch quá 15° so với số đông.']]},
+{id:'phase-1',t:'40–110',n:'Phase 1: gán cuboid',moc:'phút 105 cả 5 người đã push nop_bai/p1/&lt;số&gt;.json và nop_bai/p1/goc/&lt;số&gt;.json.',
+ L:['Gán 0–3','Gán 3–7 · trực ca khó','Gán 7–11','Gán 11–16 · nhắc goc/','Gán 16–24 (~6 phút/frame)'],
+ all:['Chỉ gán khúc của mình, kể cả hai frame gối ở hai đầu. Chế độ Shape, chưa dùng Track. Để trống <code>gid</code>.',
+  'Mỗi khối: soi Top, Side, Front; đáy chạm đường; mũi chỉ đầu xe hoặc mặt người; đặt <code>occlusion</code>, <code>truncated</code>, <code>uncertain</code>.',
+  'Ctrl+S sau mỗi frame.',
+  'Ghi nháp mô tả từng vật trong khúc (lớp, màu, vị trí, frame đầu, frame cuối) để dùng khi đăng ký gid ở Phase 2.',
+  'Gặp ca guideline chưa nói: nhắn người 2 theo mẫu "Ca khó", làm vật khác trong lúc chờ.',
+  'Phút 95: tự kiểm 8 bước ở cuối trang.',
+  'Phút 100: Tasks → menu P1 → Backup Task → tải zip ở Requests → giải nén ra thư mục ngoài repo → lấy <code>annotations.json</code>.',
+  'Chép thành <code>nop_bai/p1/&lt;số&gt;.json</code> và một bản y hệt thành <code>nop_bai/p1/goc/&lt;số&gt;.json</code>. Commit chỉ 2 tệp này, <code>git pull --rebase</code>, push trước phút 105.',
+  'Đến phút 105 chưa xong vẫn push phần đang có. Không ai chờ ai.'],
+ p:[['Phút 105: mở GitHub kiểm tra đủ 5 tệp trong <code>nop_bai/p1/</code> và <code>goc/</code>. Ai thiếu thì gọi trực tiếp.'],
+  ['Trả lời mọi tin "Ca khó" trong 2 phút. Mỗi lần chốt ghi 1 dòng vào <code>QUYET_DINH.md</code> và nhắn lại câu chốt vào nhóm chat.'],
+  ['Mở sẵn <code>SO_ID.csv</code> (đã có dòng tiêu đề) để Phase 2 chỉ việc điền.'],
+  ['Phút 100: nhắn cả nhóm: "goc/&lt;số&gt;.json phải giống hệt &lt;số&gt;.json, chép trước, không sửa sau".'],
+  ['Khúc dài nhất (9 frame) nhưng ít vật: giữ nhịp khoảng 6 phút mỗi frame để xuất kịp phút 100.']]},
+{id:'nop-1',t:'110–130',n:'Ghép và nộp Phase 1',moc:'phút 128 commit "Phase 1" đã push; form nộp Phase 1 gửi xong trước phút 130. Từ đây không ai đụng nop_bai/p1/.',
+ L:['Ghép · Phase 1 · form','So frame 3 · chốt QUYET_DINH','So frame 7 · sửa','So frame 11 · ghi KIEM_CHEO','So frame 16 · lọc lệch'],
+ all:['Sửa các dòng có tên mình trong <code>khac_biet_p1.csv</code> trong CVAT, xuất lại, ghi đè <code>nop_bai/p1/&lt;số&gt;.json</code>. Không đụng <code>goc/</code>.',
+  'Push bản sửa trước phút 120 rồi nhắn "Xong P1 người &lt;số&gt;" cho người 1.'],
+ p:[['Phút 110: <code>git pull</code>, chạy lệnh ghép Phase 1. Gửi <code>khac_biet_p1.csv</code> vào nhóm chat, nhắn số dòng cho người 2.',
+   'Phút 112–117: cùng người 2 so frame 3.',
+   'Phút 120: nhận đủ 4 tin "Xong P1", <code>git pull</code>, ghép lại. Nhắn số dòng còn lại cho người 2.',
+   'Phút 122: chép <code>nhom_p1.json</code> thành <code>nop_bai/p1/nhom.json</code>, chạy <code>kiem_tra.py --phase 1 --so-nguoi 5</code> đến khi 0 lỗi.',
+   'Phút 125: commit lời nhắn <code>Phase 1</code>, push trước phút 128.',
+   'Phút 128: điền form nộp Phase 1 trong <code>HUONG_DAN.md</code>: họ tên và MSHV của bạn, MSHV 4 người, link repo, 7 ký tự mã commit, tải lên <code>nop_bai/p1/nhom.json</code>.'],
+  ['Phút 112–117: cùng người 1 so frame 3: có/không, lớp, kích thước ≤15%, hướng ≤15°. Ai sai người đó sửa.',
+   'Chép các quyết định phát sinh khi so vào <code>QUYET_DINH.md</code>, push bản cuối trước phút 122.'],
+  ['Phút 112–117: cùng người 2 so frame 7, cùng tiêu chí. Ai sai người đó sửa.'],
+  ['Phút 112–117: cùng người 3 so frame 11, cùng tiêu chí.',
+   'Ghi mọi lỗi tìm được ở các frame gối (cả nhóm nhắn theo mẫu "KC") vào <code>KIEM_CHEO.md</code>, Phase = P1. Push trước phút 122.'],
+  ['Phút 110: lọc <code>khac_biet_p1.csv</code> lấy các dòng lệch kích thước hoặc hướng. Nhắn đích danh hai người liên quan và theo dõi đến khi hết dòng.',
+   'Phút 112–117: cùng người 4 so frame 16.']]},
+{id:'nghi',t:'130–140',n:'Nghỉ',rest:1,moc:'không ai sửa nop_bai/p1/ từ giờ trở đi.',L:['Nghỉ','Nghỉ','Nghỉ','Nghỉ','Nghỉ'],all:['Nghỉ. Không mở <code>nop_bai/p1/</code>.'],p:[[],[],[],[],[]]},
+{id:'phase-2',t:'140–200',n:'Phase 2: tracking và gid',moc:'phút 155 mọi vật đã có gid trong SO_ID.csv; phút 195 cả 5 người đã push nop_bai/p2/&lt;số&gt;.json và goc/&lt;số&gt;.json.',
+ L:['Tạo P2 · đăng ký gid · Track 0–3','Track 3–7 · nháp báo cáo','Cấp gid · Track 7–11','Track 11–16','Track 16–24 · kiểm kích thước'],
+ all:['Phút 140: <code>git pull</code>, chạy lại lệnh ghép Phase 1 trên máy mình để có <code>nhom_p1.zip</code>, Create from backup, đổi tên task thành <code>P2</code>.',
+  'Phút 145–155, đăng ký gid: nhắn người 3 theo mẫu "GID" cho mỗi vật xuất hiện lần đầu trong khúc của bạn sau frame gối đầu khúc. Người 1 đăng ký mọi vật có ở frame 0–3.',
+  'Vật đã có ở frame gối đầu khúc: không đăng ký mới, dùng gid người trước đã đăng ký (tra bảng người 3 đăng lúc 155 theo mô tả và frame).',
+  'Phút 155–185: bấm M, chọn khối của vật ở mọi frame trong khúc (F sang frame sau), bấm M để gộp thành Track. Điền gid trong DETAILS.',
+  'Vật chỉ có 1 frame trong khúc: giữ CUBOID SHAPE nhưng vẫn điền gid. Bị che hẳn rồi hiện lại: một Track, bật Occluded (Q) ở frame không có điểm. Ra khỏi vùng: Outside (O) ở frame đầu tiên vắng.',
+  'Nhắn người 3 frame cuối của các vật kết thúc trong khúc mình.',
+  'Phút 185: bật Color by → Instance, tua cả khúc, mỗi vật một màu; tự kiểm 8 bước.',
+  'Phút 190: Backup Task, lấy <code>annotations.json</code> → <code>nop_bai/p2/&lt;số&gt;.json</code> và <code>nop_bai/p2/goc/&lt;số&gt;.json</code>. Commit chỉ 2 tệp, pull --rebase, push trước phút 195.'],
+ p:[['Đăng ký gid trước tiên, xong trước phút 147, để người 3 cấp từ số 1.','Phút 195: kiểm tra đủ 5 tệp trong <code>nop_bai/p2/</code> và <code>goc/</code>.'],
+  ['Lúc chờ gid: viết nháp mục 1 và 2 của <code>report/team/group_report.md</code> từ <code>QUYET_DINH.md</code> và số liệu người 4 gửi.'],
+  ['Phút 145–155: xử lý đăng ký theo thứ tự Trinh → Trân → Tiến → Mai → Sang. Cấp số tiếp theo (1, 2, 3…, không số 0 ở đầu), ghi ngay vào <code>SO_ID.csv</code>, <code>nguoi_cap</code> = STT người đăng ký.',
+   'Phút 155: đăng toàn bộ bảng gid vào nhóm chat.',
+   'Cập nhật <code>frame_cuoi</code> khi nhận tin. Commit chỉ <code>SO_ID.csv</code>, push trước phút 195.'],
+  ['Phút 190: nhắc cả nhóm chép goc/ trước khi push.'],
+  ['Kiểm kỹ mọi Track trong khúc: kích thước không đổi giữa các frame (người đi bộ lệch tối đa 0,2 m).']]},
+{id:'nop-2',t:'200–225',n:'Ghép Phase 2 và đổi chéo',moc:'phút 217 bản sửa Phase 2 đã push; phút 218 ghép lần cuối; phút 225 nop_bai/p2/nhom.json đã push.',
+ L:['Ghép --track · tua 25 frame','Kiểm khúc 3 · viết báo cáo','Sửa lỗi gid · kiểm khúc 4','Kiểm khúc 5 · KIEM_CHEO','Lọc lệch · kiểm khúc 1'],
+ all:['Phút 202: <code>git pull</code>, chạy lệnh ghép Phase 2 trên máy mình, Create from backup <code>nhom_p2.zip</code>, đặt tên task <code>KIEM</code>.',
+  'Phút 202–212, đổi chéo: kiểm khúc của người kế tiếp (bảng "Ai kiểm ai") ở cả cuboid lẫn Track/gid. Mỗi lỗi nhắn người 4 theo mẫu "KC".',
+  'Lỗi Phase 1 chỉ ghi lại, không sửa (đã khóa sau phút 128). Lỗi Phase 2 do chủ khúc sửa trong <code>nop_bai/p2/&lt;số&gt;.json</code>, không đụng <code>goc/</code>.',
+  'Chủ khúc push bản sửa trước phút 217 và nhắn "Xong P2 người &lt;số&gt;".'],
+ p:[['Phút 200: <code>git pull</code>, chạy lệnh ghép Phase 2. Gửi <code>khac_biet_p2.csv</code> vào nhóm chat, nhắn số dòng cho người 2.',
+   'Phút 202–212: kiểm khúc người 2.',
+   'Phút 218: nhận đủ tin "Xong P2", pull, ghép lại. Nhắn số dòng còn lại cho người 2.',
+   'Phút 218–223: mở <code>nhom_p2.zip</code>, Color by → Instance, tua đủ 25 frame, soi kỹ frame 3, 7, 11, 16: không vật nào đổi màu.',
+   'Phút 223: chép <code>nhom_p2.json</code> thành <code>nop_bai/p2/nhom.json</code>, commit, push.'],
+  ['Phút 202–212: kiểm khúc người 3.',
+   'Điền mục 3 (số dòng khac_biet p1 và p2, trước và sau), mục 4 (3 ca khó nhất, lấy từ QUYET_DINH.md) và mục 6 của <code>group_report.md</code>.'],
+  ['Phút 202–212: kiểm khúc người 4.',
+   'Xử lý mọi dòng <code>thiếu gid</code>, <code>khác gid</code>, <code>một gid cho hai khối</code>, <code>một gid có nhiều lớp</code> cùng chủ khúc.',
+   'Đối chiếu <code>SO_ID.csv</code> với gid thực tế, sửa cho khớp, push trước phút 222.'],
+  ['Phút 202–212: kiểm khúc người 5.',
+   'Ghi mọi tin "KC" vào <code>KIEM_CHEO.md</code>. Cột "Đã sửa": Có, hoặc "Không, phát hiện sau mốc Phase 1". Push trước phút 222.'],
+  ['Phút 202–212: kiểm khúc người 1.',
+   'Lọc <code>khac_biet_p2.csv</code> các dòng lệch kích thước Track; nhắn đích danh chủ khúc, theo dõi đến khi hết.']]},
+{id:'nop-cuoi',t:'225–240',n:'Báo cáo và nộp',moc:'phút 232 mọi báo cáo đã push; phút 236 commit cuối đã push, kiem_tra 0 lỗi; phút 240 cả 5 người đã nộp link trên LMS.',
+ L:['kiem_tra · push · LMS','Push báo cáo nhóm · LMS','Báo cáo · LMS','Báo cáo · LMS','Báo cáo · LMS'],
+ all:['Phút 225–231: chép <code>report/team/MSSV_HoTen.md</code> thành tệp của mình (ví dụ <code>20241234_NguyenVanAn.md</code>, không dấu), điền đủ 5 mục. Commit chỉ tệp này, pull --rebase, push trước phút 232.',
+  'Nhắn người 1 hai dòng đóng góp của mình để ghi vào phần Cá nhân trong TEAM.md.',
+  'Phút 237: khi người 1 báo đã push, mở link repo ở cửa sổ ẩn danh, rồi nộp link trên LMS bằng tài khoản của mình.'],
+ p:[['Phút 232: <code>git pull</code>, điền phần Cá nhân trong <code>TEAM.md</code>, chạy <code>kiem_tra.py --phase 2 --so-nguoi 5</code> đến khi 0 lỗi.',
+   '<code>git status --short</code>: không có <code>.zip</code> mới, <code>data/pointcloud/</code>, <code>annotations.json</code> rời. Commit, push trước phút 236, báo cả nhóm.'],
+  ['Push <code>group_report.md</code> bản cuối trước phút 230.'],[],[],[]]}
+];
+
+const CK=['Đủ vật: tua từng frame trong khúc, đối chiếu ảnh camera. Mọi vật trong 40 m, có từ 10 điểm LiDAR đều có khối. Không gán bóng phản chiếu, người ngồi trong xe, xe đạp không người.',
+ 'Đúng lớp: người dắt xe đạp là Pedestrian; người đang ngồi trên xe đạp là Cyclist, một khối cho cả người và xe; rơ-moóc đỗ không đầu kéo thì không gán.',
+ 'Khít: ôm sát thân, không tính gương và ăng-ten; người đi bộ tính cả balô. Vật bị che vẽ theo kích thước thật, không co theo đám điểm.',
+ 'Đáy chạm mặt đường, không lơ lửng, không ăn xuống đất.',
+ 'Hướng: mũi khối chỉ về đầu xe hoặc mặt người; không rõ thì theo hướng di chuyển ở frame trước/sau.',
+ 'Kích thước gần bảng tham khảo; cùng một vật thì kích thước giống nhau ở mọi frame.',
+ 'Thuộc tính occlusion, truncated, uncertain đã đặt. Phase 1 để trống gid. Phase 2: gid khớp SO_ID.csv, Color by → Instance mỗi vật một màu, Occluded/Outside đặt đúng chỗ.',
+ 'Chép goc/&lt;số&gt;.json giống hệt &lt;số&gt;.json ngay khi xuất lần đầu, rồi không bao giờ sửa goc/ nữa.'];
+
+const MS=[
+ {h:'Đăng ký gid (gửi người 3)',x:'GID | Car | sedan trắng làn phải, gần xe ghi hình | frame đầu 4 | Trân (người 2)'},
+ {h:'Ca khó (gửi người 2)',x:'CA KHÓ | frame 9 | xe tải đỗ lề trái, không thấy đầu kéo | gán Truck hay bỏ?'},
+ {h:'Lỗi kiểm chéo (gửi người 4)',x:'KC | P2 | 3→4 | frame 12 | Car gid 5 | đổi thành gid 8 ở frame 12'},
+ {h:'Báo xong (gửi người 1)',x:'Xong P1 người 3 - Tiến'}
+];
+const CMD={
+ 'phase-1':[{h:'Push tệp của mình (thay 3 bằng STT của bạn)',x:'git add nop_bai/p1/3.json nop_bai/p1/goc/3.json\ngit commit -m "P1 nguoi 3"\ngit pull --rebase\ngit push'}],
+ 'nop-1':[{h:'Người 1: ghép Phase 1',x:G1},{h:'Người 1: chép, tự kiểm, commit Phase 1',x:'Copy-Item nhom_p1.json nop_bai/p1/nhom.json\npython tools/kiem_tra.py --phase 1 --so-nguoi 5\ngit add nop_bai/p1 TEAM.md QUYET_DINH.md SO_ID.csv KIEM_CHEO.md\ngit commit -m "Phase 1"\ngit push\ngit log -1 --format=%h'}],
+ 'phase-2':[{h:'Mọi người: tạo lại nhom_p1.zip để mở task P2',x:'git pull\n'+G1},{h:'Push tệp của mình (thay 3 bằng STT của bạn)',x:'git add nop_bai/p2/3.json nop_bai/p2/goc/3.json\ngit commit -m "P2 nguoi 3"\ngit pull --rebase\ngit push'}],
+ 'nop-2':[{h:'Ghép Phase 2',x:G2},{h:'Người 1: chép bản ghép',x:'Copy-Item nhom_p2.json nop_bai/p2/nhom.json\ngit add nop_bai/p2/nhom.json\ngit commit -m "P2 nhom"\ngit push'}],
+ 'nop-cuoi':[{h:'Người 1: tự kiểm và push cuối',x:'git pull\npython tools/kiem_tra.py --phase 2 --so-nguoi 5\ngit status --short\ngit add TEAM.md SO_ID.csv KIEM_CHEO.md nop_bai/p2 report/team\ngit commit -m "Phase 2 va bao cao"\ngit push'}]
+};
+const RULES=['Chỉ chủ sổ được sửa sổ: TEAM.md của người 1; QUYET_DINH.md và group_report.md của người 2; SO_ID.csv của người 3; KIEM_CHEO.md của người 4. Người khác gửi nội dung qua nhóm chat theo mẫu.',
+ 'Mỗi người chỉ commit tệp của mình, và luôn chạy git pull --rebase trước khi push.',
+ 'goc/ chỉ ghi một lần. Sửa theo kiểm chéo thì sửa bản ngoài goc/.',
+ 'Sau commit "Phase 1" (phút 128), không ai sửa nop_bai/p1/.',
+ 'Bất đồng: guideline → xem ảnh và point cloud → biểu quyết → người 2 chốt. Mỗi ca tối đa 2 phút, chốt rồi không bàn lại.',
+ 'Trễ mốc: push phần đang có ngay, không xin thêm giờ, không ai đứng chờ.',
+ 'Không commit tệp .zip tạo ra, thư mục giải nén CVAT, annotations.json rời, token hay mật khẩu.',
+ 'Docker hoặc CVAT lỗi quá 5 phút: báo Coach và người 1 cùng lúc.',
+ 'Mỗi người tự nộp link repo trên LMS bằng tài khoản của mình, kể cả người 1.'];
+
+const $=s=>document.querySelector(s);
+const store=(()=>{try{return JSON.parse(localStorage.getItem('d26-lotrinh')||'{}')}catch(e){return {}}})();
+const save=()=>{try{localStorage.setItem('d26-lotrinh',JSON.stringify(store))}catch(e){}};
+const nm=h=>h.replace(/([Nn]gười) ([1-5])(?![0-9→])/g,(m,a,n)=>`${a} ${n} (${P[n-1].t})`);
+const li=(id,html)=>`<li><label><input type="checkbox" id="${id}"${store[id]?' checked':''}><span>${nm(html)}</span></label></li>`;
+const pre=(c)=>`<div class="cmd"><div class="cmdh"><span>${c.h}</span><button class="cp" type="button">Copy</button></div><pre>${c.x.replace(/&/g,'&amp;').replace(/</g,'&lt;')}</pre></div>`;
+
+$('#who').innerHTML=`<button type="button" data-w="0">Cả nhóm</button>`+P.map(p=>`<button type="button" data-w="${p.n}"><span class="dot" style="color:${p.c}"></span>${p.n}. ${p.t}</button>`).join('');
+
+let fb='';for(let f=0;f<25;f++){const o=[];if(f<=3)o.push(1);if(f>=3&&f<=7)o.push(2);if(f>=7&&f<=11)o.push(3);if(f>=11&&f<=16)o.push(4);if(f>=16)o.push(5);
+ const c=o.map(n=>P[n-1].c);const bg=c.length>1?`linear-gradient(135deg,${c[0]} 50%,${c[1]} 50%)`:c[0];
+ fb+=`<div style="background:${bg}" class="${o.length==1&&o[0]==3?'y':''}" title="Frame ${f}">${f}</div>`}
+$('#fb').innerHTML=fb;
+$('#fb').querySelectorAll('div').forEach(d=>{if(d.style.background.includes('d9dde4')||d.style.background.includes('c5'))d.style.color='var(--bg)'});
+$('#lg').innerHTML=P.map(p=>`<span><i class="sw" style="background:${p.c}"></i>${p.t}: frame ${p.k}</span>`).join('')+'<span>Ô hai màu: frame gối</span>';
+const gf=['','3','7','11','16'];
+$('#pairs').innerHTML=nm(P.map((p,i)=>`<tr><td><b style="color:${p.c}">●</b> ${p.n}. ${p.t}</td><td>${[i>0?`người ${i} (frame ${gf[i]})`:'',i<4?`người ${i+2} (frame ${gf[i+1]})`:''].filter(Boolean).join(', ')}</td><td>người ${i<4?i+2:1}</td><td>${i?`người ${i} (frame ${gf[i]})`:'tự cấp từ gid 1'}</td></tr>`).join(''));
+
+$('#ck').innerHTML=CK.map((t,i)=>li('ck'+i,t)).join('');
+$('#msgs').innerHTML=MS.map(pre).join('');
+$('#rules').innerHTML=RULES.map(r=>`<li>${nm(r)}</li>`).join('');
+
+function render(){
+ const m=/^#nguoi-([1-5])$/.exec(location.hash);const w=m?+m[1]:0;
+ document.querySelectorAll('#who button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.w===w));
+ let L='<div></div>'+PH.map(h=>`<div class="lh"><b>${h.t}</b>${h.n}</div>`).join('');
+ P.forEach((p,i)=>{const d=w&&w!==p.n?' row-dim':'';
+  L+=`<div class="ln${d}"><b style="color:${p.c}">${p.n}. ${p.t}</b>${p.v}<span class="note">frame ${p.k}</span></div>`+
+   PH.map(h=>`<div class="lc${h.rest?' rest':''}${d}" style="--k:${p.c}">${h.L[i]}</div>`).join('')});
+ $('#lanes').innerHTML=L;
+ $('#phases').innerHTML=PH.map(h=>{
+  const cards=[];
+  cards.push(`<div class="card" style="--k:var(--mut)"><h4>${w?'Việc chung (bạn cũng làm)':'Cả 5 người'}</h4><ul class="t">${h.all.map((t,j)=>li(`${h.id}-a${j}-${w}`,t)).join('')}</ul></div>`);
+  P.forEach((p,i)=>{if(w&&w!==p.n)return;const ts=h.p[i];if(!ts.length)return;
+   cards.push(`<div class="card" style="--k:${p.c}"><h4><span class="dot" style="color:${p.c}"></span>${p.n}. ${p.t} <small>${p.v}</small></h4><ul class="t">${ts.map((t,j)=>li(`${h.id}-p${p.n}-${j}`,t)).join('')}</ul></div>`)});
+  const cm=(CMD[h.id]||[]).map(pre).join('');
+  return `<section class="band ph" id="${h.id}"><div class="in"><div class="phh"><h2>${h.n}</h2><span class="t">Phút ${h.t}</span></div><p class="moc">${h.moc}</p><div class="cards">${cards.join('')}</div>${cm?`<div class="grid2">${cm}</div>`:''}</div></section>`}).join('');
+}
+render();
+addEventListener('hashchange',render);
+document.addEventListener('click',e=>{
+ const b=e.target.closest('#who button');
+ if(b){const w=+b.dataset.w;history.replaceState(null,'',w?'#nguoi-'+w:location.pathname+location.search);render();return}
+ const c=e.target.closest('.cp');
+ if(c){const t=c.parentElement.nextElementSibling.textContent;navigator.clipboard.writeText(t).then(()=>{c.textContent='Đã chép';setTimeout(()=>c.textContent='Copy',1500)}).catch(()=>{c.textContent='Không chép được'})}
+});
+document.addEventListener('change',e=>{if(e.target.matches('ul.t input')){store[e.target.id]=e.target.checked;save()}});
+}
+</script>
+</body>
+</html>
