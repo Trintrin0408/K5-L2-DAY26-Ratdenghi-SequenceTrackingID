@@ -19,15 +19,15 @@ Nguồn: `khac_biet_p1.csv` lần ghép đầu (56 dòng, 12/12 20:29) và `khac
 | P2 | 1 → 2 | 4 | Pedestrian `gid` 9 | Chỉ còn ~3 điểm, giữa Track | Có: bật Occluded ở frame 4, keyframe frame 5 bỏ Occluded (`QUYET_DINH` #9) |
 | P2 | 1 → 2 | 4–6 | Pedestrian `gid` 4 và 9 | Bật Occluded dù còn 39–166 điểm | Có: bỏ Occluded |
 | P2 | 2 → 3 | 3–11 | Mọi Track khúc 3–7 và 7–11 | Kích thước đổi giữa frame gối | Có: một kích thước cho mỗi `gid` trên cả chuỗi |
-| P2 | 3 → 4 | 8–24 | `gid` 17 (Car đỗ x≈31) | Không có khối frame 12–20 (Phase 1 thiếu) | Không, phát hiện sau mốc Phase 1 |
+| P2 | 3 → 4 | 8–24 | `gid` 17 (Car đỗ x≈31) | Không có khối frame 12–20 (Phase 1 thiếu) | Có (Phase 2): thêm keyframe frame 12–16 (27–67 điểm), Occluded frame 17–20 (0 điểm) |
 | P2 | 3 → 4 | 3–20 | `gid` 13 | `SO_ID.csv` ghi frame cuối 24, thực tế 20 | Có: sửa `SO_ID.csv` |
-| P2 | 4 → 5 | 21–24 | Pedestrian `gid` 19 (x≈21–23, y≈6,5–7,2) | 0–5 điểm LiDAR, dưới ngưỡng 10 điểm | Không: giữ theo chủ trương hạn chế xóa, chờ Sang xác nhận |
+| P2 | 4 → 5 | 21–24 | Pedestrian `gid` 19 (x≈21–23, y≈6,5–7,2) | 0–5 điểm LiDAR, dưới ngưỡng 10 điểm | Có: xóa Track `gid` 19 và bỏ khỏi `SO_ID.csv` (theo kiểm chéo của Mai) |
 | P2 | 4 → 5 | 16–24 | Khúc 16–24 | Giá trị thuộc tính lỗi `c?` | Có: đổi thành `có` |
 | P2 | 5 → 1 | 3 | Pedestrian `gid` 4, 6, 9, 13, 14 và Van `gid` 11 (bản Trinh tự làm) | Kích thước lệch quá 15% so với khúc 3–7 | Có: `nop_bai/p2/1.json` đồng bộ kích thước theo `gid`; `goc/1.json` giữ nguyên |
-| P2 | 5 → 1 | 0–2 | `gid` 10, 12–16 | Track bắt đầu từ frame 0, trong khi `SO_ID.csv` ghi frame đầu 3 | Không: chờ Trinh và Tiến thống nhất frame đầu |
-| 1 | Mai (4) → Sang (5) | 17–24 | Truck làn giữa (gid 1) | Xe cách 40,1 m (f17) đến 47,2 m (f24), vượt giới hạn 40 m mà vẫn gán. Phải dừng ở f16 (39,3 m) | Chưa: Sang đặt Outside tại f17 ở Phase 2 |
-| 1 | Mai (4) → Sang (5) | 23–24 | Car đen đỗ lề trái x≈23, y≈6,9 (gid 3) | Bỏ sót: f21–22 xe bị Van che (0 điểm) nhưng f23 có 211 điểm, f24 có 2537 điểm, không được gán | Chưa: Sang kéo Track gid 3 đến f24, Occluded ở f21–22 ở Phase 2; Tiến sửa `frame_cuoi` gid 3 thành 24 |
-| 1 | Mai (4) → Sang (5) | 21–24 | Pedestrian x≈21→23, y≈7,2→6,6 (gid 19) | 0 điểm ở f21–23, 7 điểm ở f24 (< 10 điểm); nhiều khả năng gán nhầm vào chỗ Car bị che | Chưa: Sang xóa khối ở Phase 2; Tiến bỏ gid 19 khỏi `SO_ID.csv` |
-| 1 | Mai (4) → Sang (5) | 16–24 | Car x≈23 và các Pedestrian vỉa hè trái | Thuộc tính `uncertain` là `c?` (lỗi chữ), không phải `có`; trái `QUYET_DINH.md` mục 8 | Chưa: Sang chọn lại `có` trong CVAT ở Phase 2 |
-| 1 | Mai (4) → Sang (5) | 16–24 | 2 Pedestrian nhóm xa vỉa hè phải (y≈−3,7 và −4,5) | Khối dài 0,81 m, vượt 0,6 ± 0,2 m theo `QUYET_DINH.md` mục 7 | Chưa: Sang thu khối về ~0,6 m ở Phase 2 |
-| 1 | Mai (4) → Sang (5) | 20 | Van x≈22,2 | Khối bị nghiêng (rx/ry khác 0), cuboid phải nằm phẳng | Chưa: Sang đặt rx = ry = 0 ở Phase 2 |
+| P2 | 5 → 1 | 0–2 | `gid` 10, 12–16 | Track bắt đầu từ frame 0, trong khi `SO_ID.csv` ghi frame đầu 3 | Có (bản ghép): `nop_bai/p2/1.json` bắt đầu ở frame 3 theo `SO_ID.csv`; `goc/1.json` là bản gốc cá nhân của Trinh, giữ nguyên |
+| 1 | Mai (4) → Sang (5) | 17–24 | Truck làn giữa (gid 1) | Xe cách 40,1 m (f17) đến 47,2 m (f24), vượt giới hạn 40 m mà vẫn gán. Phải dừng ở f16 (39,3 m) | Có (Phase 2): Outside tại f17; `SO_ID.csv` `frame_cuoi` gid 1 = 16 |
+| 1 | Mai (4) → Sang (5) | 23–24 | Car đen đỗ lề trái x≈23, y≈6,9 (gid 3) | Bỏ sót: f21–22 xe bị Van che (0 điểm) nhưng f23 có 211 điểm, f24 có 2537 điểm, không được gán | Có (Phase 2): Track gid 3 kéo đến f24, Occluded f21–22; `SO_ID.csv` `frame_cuoi` gid 3 = 24 |
+| 1 | Mai (4) → Sang (5) | 21–24 | Pedestrian x≈21→23, y≈7,2→6,6 (gid 19) | 0 điểm ở f21–23, 7 điểm ở f24 (< 10 điểm); nhiều khả năng gán nhầm vào chỗ Car bị che | Có (Phase 2): xóa Track gid 19, bỏ khỏi `SO_ID.csv` |
+| 1 | Mai (4) → Sang (5) | 16–24 | Car x≈23 và các Pedestrian vỉa hè trái | Thuộc tính `uncertain` là `c?` (lỗi chữ), không phải `có`; trái `QUYET_DINH.md` mục 8 | Có (Phase 2): đổi thành `có` trong mọi tệp ghép |
+| 1 | Mai (4) → Sang (5) | 16–24 | 2 Pedestrian nhóm xa vỉa hè phải (y≈−3,7 và −4,5) | Khối dài 0,81 m, vượt 0,6 ± 0,2 m theo `QUYET_DINH.md` mục 7 | Có (Phase 2): `gid` 15, 16 dài 0,60 m ở mọi khúc |
+| 1 | Mai (4) → Sang (5) | 20 | Van x≈22,2 | Khối bị nghiêng (rx/ry khác 0), cuboid phải nằm phẳng | Có (Phase 2): rx = ry = 0 cho mọi khối trong các tệp ghép |

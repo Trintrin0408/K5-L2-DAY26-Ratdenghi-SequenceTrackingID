@@ -31,7 +31,7 @@ Mỗi thành viên có báo cáo riêng trong `report/team/` (tên tệp dạng 
 ### Lương Hoàng Bảo Trân - 2A202603077
 
 - **STT & khúc phụ trách:** 2, frame 3–7
-- **Vai trò & phần việc cụ thể:** Giữ guideline (`QUYET_DINH.md`, 9 quy ước) và viết báo cáo nhóm (`report/team/group_report.md`). Phase 1: gán khúc 3–7; xử lý khác biệt Phase 1 của cả nhóm từ 56 xuống 0 dòng bằng công cụ (có Lab Coach đồng ý, nhật ký `nhat_ky_sua_p1.csv`) và push commit `Phase 1`. Phase 2: gộp 16 Track khúc 3–7 trong CVAT, điền `gid`; dựng Track cho các khúc còn lại bằng công cụ (có Lab Coach và cả nhóm đồng ý), ghép `nop_bai/p2/nhom.json`.
+- **Vai trò & phần việc cụ thể:** Giữ guideline (`QUYET_DINH.md`, 10 quy ước) và viết báo cáo nhóm (`report/team/group_report.md`). Phase 1: gán khúc 3–7; xử lý khác biệt Phase 1 của cả nhóm từ 56 xuống 0 dòng bằng công cụ (có Lab Coach đồng ý, nhật ký `nhat_ky_sua_p1.csv`) và push commit `Phase 1`. Phase 2: gộp 16 Track khúc 3–7 trong CVAT, điền `gid`; dựng Track cho các khúc còn lại bằng công cụ (có Lab Coach và cả nhóm đồng ý), ghép `nop_bai/p2/nhom.json`.
 - **Bằng chứng:** `nop_bai/p1/goc/2.json`, `nop_bai/p2/goc/2.json`, `QUYET_DINH.md`, `report/team/group_report.md`, `nhat_ky_sua_p1.csv`
 
 ### Nguyễn Anh Tiến - 2A202603120
@@ -43,11 +43,11 @@ Mỗi thành viên có báo cáo riêng trong `report/team/` (tên tệp dạng 
 ### Nguyễn Thị Ngọc Mai - 2A202603188
 
 - **STT & khúc phụ trách:** 4, frame 11–16
-- **Vai trò & phần việc cụ thể:** QC: tổng hợp biên bản kiểm chéo (`KIEM_CHEO.md`). Phase 1: Mai gán nhầm khúc 0–3 (và frame 12) theo bản phân công cũ; khúc 11–16 (`p1/4.json`) do Trinh gán thay. Bản 0–3 của Mai dùng để kiểm chéo khúc 0–3. Phase 2: Track khúc 11–16 dựng bằng công cụ theo `SO_ID.csv` (có Lab Coach và cả nhóm đồng ý). `KIEM_CHEO.md` được điền từ kết quả ghép `khac_biet_p1.csv` và kiểm tự động Phase 2; Mai rà lại biên bản.
+- **Vai trò & phần việc cụ thể:** QC: tổng hợp biên bản kiểm chéo (`KIEM_CHEO.md`). Phase 1: Mai gán nhầm khúc 0–3 (và frame 12) theo bản phân công cũ; khúc 11–16 (`p1/4.json`) do Trinh gán thay. Bản 0–3 của Mai dùng để kiểm chéo khúc 0–3. Phase 2: Track khúc 11–16 dựng bằng công cụ theo `SO_ID.csv` (có Lab Coach và cả nhóm đồng ý). Kiểm chéo khúc 16–24 của Sang (6 lỗi: Truck quá 40 m, Car `gid` 3 bị sót, `gid` 19 không đủ điểm, thuộc tính lỗi, kích thước người đi bộ, khối nghiêng), đều đã sửa ở Phase 2. Các dòng còn lại của `KIEM_CHEO.md` lấy từ kết quả ghép và kiểm tự động.
 - **Bằng chứng:** `KIEM_CHEO.md`, `nop_bai/p2/goc/4.json`
 
 ### Lê Trung Sang - 2A202603125
 
 - **STT & khúc phụ trách:** 5, frame 16–24
-- **Vai trò & phần việc cụ thể:** Kiểm hướng & kích thước ở frame gối và trong `khac_biet*.csv`. Phase 1: gán khúc 16–24, chỉnh kích thước người đi bộ và xe đạp. Phase 2: đăng ký `gid` 18, 19; Track khúc 16–24 dựng bằng công cụ (có Lab Coach và cả nhóm đồng ý).
+- **Vai trò & phần việc cụ thể:** Kiểm hướng & kích thước ở frame gối và trong `khac_biet*.csv`. Phase 1: gán khúc 16–24, chỉnh kích thước người đi bộ và xe đạp. Phase 2: đăng ký `gid` 18, 19 (`gid` 19 bị loại sau kiểm chéo vì không đủ điểm LiDAR); Track khúc 16–24 dựng bằng công cụ (có Lab Coach và cả nhóm đồng ý).
 - **Bằng chứng:** `nop_bai/p1/goc/5.json`, `nop_bai/p2/goc/5.json`

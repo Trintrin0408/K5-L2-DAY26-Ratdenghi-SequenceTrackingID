@@ -17,7 +17,7 @@
 
 ## 3. Đóng góp cụ thể
 
-- **Hiệu chỉnh (frame 0 và 12):** đối chiếu bản gán frame 0 và 12 của các thành viên, chốt 9 quy ước trong `QUYET_DINH.md` (lớp xe đỗ, Truck/Van, cách vẽ Truck khi chỉ thấy mặt sau, điều kiện gán vật ở xa, kích thước người đi bộ, cách nhập thuộc tính).
+- **Hiệu chỉnh (frame 0 và 12):** đối chiếu bản gán frame 0 và 12 của các thành viên, chốt 10 quy ước trong `QUYET_DINH.md` (lớp xe đỗ, Truck/Van, cách vẽ Truck khi chỉ thấy mặt sau, điều kiện gán vật ở xa, kích thước người đi bộ, cách nhập thuộc tính).
 - **Phase 1 (cuboid):** gán khúc 3–7. Bản gốc (`nop_bai/p1/goc/2.json`) có 66 khối; bản sau khi sửa (`nop_bai/p1/2.json`) có 74 khối.
 - **Kiểm chéo & sửa lỗi:** chạy `tools/ghep.py` và theo dõi `khac_biet_p1.csv` từ 56 dòng xuống 0; xử lý khác biệt ở các frame gối bằng công cụ tự động (có Lab Coach đồng ý, nhật ký trong `nhat_ky_sua_p1.csv`); push commit `Phase 1`.
 - **Phase 2 (tracking & `gid`):** nối 16 Track trong khúc 3–7, điền `gid` 1–16 theo `SO_ID.csv`, đặt Outside ở frame 8; giữ một kích thước cho mỗi Track.
@@ -33,7 +33,7 @@
 **Tự đánh giá**
 
 - Hoàn thành khúc 3–7 ở cả hai phase: 74 khối ở Phase 1, 16 Track có đủ `gid` ở Phase 2, khớp hoàn toàn với hai frame gối 3 và 7.
-- Ở vai giữ guideline, đã chốt 9 quy ước có căn cứ đo được (số điểm LiDAR trong khối, kích thước so với bảng tham khảo). Nhờ vậy các bất đồng được xử lý nhanh và không phải tranh luận lại.
+- Ở vai giữ guideline, đã chốt 10 quy ước có căn cứ đo được (số điểm LiDAR trong khối, kích thước so với bảng tham khảo). Nhờ vậy các bất đồng được xử lý nhanh và không phải tranh luận lại.
 - Hạn chế: lần nộp Phase 1 đầu tiên bị sai (`2.json` rỗng, sau đó commit nhầm bản chưa sửa), làm cả nhóm chậm mốc Phase 1. Phần lớn chỉnh sửa khác biệt và Track Phase 2 được làm bằng công cụ (có Lab Coach đồng ý), nên phần gán tay trên CVAT của em ít hơn yêu cầu ban đầu của bài.
 
 **Bài học rút ra**
