@@ -18,10 +18,11 @@ Ghi số dòng trong `khac_biet_p1.csv` và `khac_biet_p2.csv` ở lần ghép �
 
 | Phase | Số dòng bất đồng ban đầu | Số dòng sau khi xử lý | Loại lỗi gặp nhiều nhất |
 |---|---:|---:|---|
-| Phase 1 (`khac_biet_p1.csv`) | 56 | ... | Kích thước lệch quá 15% (29 dòng) |
+| Phase 1 (`khac_biet_p1.csv`) | 56 | 0 | Kích thước lệch quá 15% (29 dòng) |
 | Phase 2 (`khac_biet_p2.csv`) | ... | ... | ... |
 
 Ghi chú Phase 1, lần ghép đầu (12/12, 20:29, commit `1ffea56`): 56 dòng = kích thước lệch quá 15% 29 · chỉ một người gán 21 · khác lớp 3 · hướng lệch quá 15 độ 3. Theo frame gối: frame 3 (người 1-2) 15 · frame 7 (2-3) 11 · frame 11 (3-4) 13 · frame 16 (4-5) 17.
+
 
 ## 4. Ba ca khó nhất
 

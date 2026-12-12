@@ -28,3 +28,36 @@
 7,2,bo sung khoi,Pedestrian x=14.1 y=-7.4,"chep tu nguoi 3; 219 diem, 16.0 m"
 3,1,dong bo khoi da bo sung,Pedestrian x=35.4 y=-4.7,theo kich thuoc moi cua nguoi 2
 3,1,dong bo khoi da bo sung,Pedestrian x=21.6 y=8.0,theo kich thuoc moi cua nguoi 2
+11,4,chinh kich thuoc,Pedestrian x=15.0 y=-8.3,0.56x0.47x1.69 -> 0.56x0.63x1.55 (6 frame)
+11,4,chinh kich thuoc,Pedestrian x=22.5 y=-9.1,0.54x0.46x1.87 -> 0.75x0.63x1.90 (6 frame)
+11,4,chinh kich thuoc,Pedestrian x=15.5 y=-7.6,0.50x0.53x1.81 -> 0.65x0.64x1.66 (6 frame)
+11,4,chinh kich thuoc,Pedestrian x=15.5 y=-6.6,0.52x0.45x1.83 -> 0.56x0.52x1.69 (6 frame)
+11,4,chinh kich thuoc,Pedestrian x=23.7 y=8.0,0.50x0.46x1.67 -> 0.56x0.56x1.67 (6 frame)
+11,4,chinh kich thuoc,Pedestrian x=32.7 y=-4.6,0.50x0.51x1.71 -> 0.81x0.58x1.72 (6 frame)
+11,4,chinh kich thuoc,Pedestrian x=32.6 y=-5.2,0.53x0.55x1.64 -> 0.81x0.58x1.72 (6 frame)
+11,4,chinh kich thuoc,Pedestrian x=32.5 y=-3.8,0.66x0.56x1.74 -> 0.74x0.70x1.75 (6 frame)
+11,4,chinh kich thuoc,Pedestrian x=23.6 y=8.6,0.50x0.54x1.77 -> 0.75x0.63x1.90 (6 frame)
+11,4,bo sung khoi,Car x=31.6 y=6.4,"chep tu nguoi 3; 68 diem, 32.3 m"
+3,1,doi lop Car->Van (QUYET_DINH 4),x=38.3 y=3.5,frame [3]
+3,2,doi lop Car->Van (QUYET_DINH 4),x=38.3 y=3.5,"frame [3, 4, 5, 6, 7]"
+7,3,doi lop Car->Van (QUYET_DINH 4),x=35.0 y=3.4,"frame [7, 8, 9, 10, 11]"
+11,4,doi lop Car->Van (QUYET_DINH 4),x=30.6 y=3.6,"frame [11, 12, 13, 14, 15, 16]"
+13,4,doi vi tri Van,x=30.2->29.3 y=3.5->3.6,248->525 diem trong khoi
+14,4,doi vi tri Van,x=29.6->28.3 y=3.5->3.7,267->600 diem trong khoi
+15,4,doi vi tri Van,x=28.9->27.2 y=3.5->3.8,215->888 diem trong khoi
+16,4,doi vi tri Van,x=28.7->26.2 y=3.5->3.9,146->1145 diem trong khoi
+16,5,"doi Pedestrian->Car (QUYET_DINH 1), kich thuoc theo Trinh",x=23.3 y=6.5,"frame [16, 17, 18, 19, 20]"
+16,5,chinh kich thuoc,Van x=26.2 y=3.9,4.68x2.20x1.93 -> 4.58x1.91x2.13 (9 frame)
+16,5,chinh kich thuoc,Pedestrian x=24.6 y=9.0,0.60x0.60x1.70 -> 0.75x0.63x1.90 (5 frame)
+16,5,chinh kich thuoc,Pedestrian x=30.6 y=-4.1,0.65x0.60x1.70 -> 0.81x0.58x1.72 (9 frame)
+16,5,chinh kich thuoc,Pedestrian x=30.7 y=-4.8,0.65x0.60x1.85 -> 0.81x0.58x1.72 (9 frame)
+16,5,chinh kich thuoc,Pedestrian x=30.3 y=-3.3,0.65x0.60x1.70 -> 0.74x0.70x1.75 (9 frame)
+16,5,chinh kich thuoc,Truck x=39.8 y=0.5,"7.08x2.62x2.50 -> dai 6.15 m (QUYET_DINH 3), giu mat sau; rong/cao theo Trinh 2.63x2.66 (9 frame)"
+16,5,bo sung khoi,Car x=15.4 y=6.4,"chep tu nguoi 4; 2762 diem, 16.7 m"
+16,5,bo sung khoi,Pedestrian x=23.6 y=-8.7,"chep tu nguoi 4; 122 diem, 25.1 m"
+16,5,bo sung khoi,Pedestrian x=16.8 y=-6.5,"chep tu nguoi 4; 128 diem, 18.0 m"
+16,5,bo sung khoi,Pedestrian x=16.8 y=-7.0,"chep tu nguoi 4; 203 diem, 18.2 m"
+16,5,bo sung khoi,Pedestrian x=16.3 y=-7.8,"chep tu nguoi 4; 220 diem, 18.1 m"
+16,5,bo sung khoi,Pedestrian x=16.8 y=-5.9,"chep tu nguoi 4; 218 diem, 17.8 m"
+16,5,bo sung khoi,Pedestrian x=17.1 y=-4.8,"chep tu nguoi 4; 426 diem, 17.8 m"
+16,5,bo sung khoi,Cyclist x=13.1 y=4.1,"chep tu nguoi 4; 1927 diem, 13.7 m"
