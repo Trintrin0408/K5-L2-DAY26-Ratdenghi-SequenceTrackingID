@@ -20,6 +20,7 @@
 - **Hiệu chỉnh (frame 0 và 12):** Gán frame 0 và frame 12 để đối chiếu cách gán với nhóm.
 - **Phase 1 (cuboid):** Mai gán nhầm khúc frame 0–3 (và frame 12) vì làm theo bản phân công cũ trong lộ trình HTML, khi đó Mai là người 1. Nhóm quyết định không phân lại: Trinh gán khúc 11–16 thay Mai (`nop_bai/p1/4.json`, commit `c29b718`), bản 0–3 của Mai dùng để kiểm chéo khúc 0–3.
 - **Kiểm chéo & sửa lỗi:** Kiểm khúc 16–24 của Sang (`nop_bai/p1/5.json`), có dùng công cụ AI đọc số liệu point cloud (số điểm LiDAR trong khối, khoảng cách, kích thước, góc nghiêng) để rà lỗi. Ghi 6 lỗi vào `KIEM_CHEO.md` (commit `057a5e3`):
+
   1. Truck `gid` 1 cách xe 40,1–47,2 m ở frame 17–24, vượt giới hạn 40 m → đặt Outside tại frame 17 (`QUYET_DINH` #10).
   2. Car đen đỗ lề trái `gid` 3 bị sót ở frame 23–24: frame 21–22 xe bị Van đi ngang che (0 điểm), frame 23–24 hiện lại (211 và 2537 điểm) → kéo Track đến frame 24, Occluded ở frame 21–22.
   3. Pedestrian `gid` 19 có 0 điểm ở frame 21–23 và 7 điểm ở frame 24, dưới ngưỡng 10 điểm → xóa Track, bỏ `gid` 19 khỏi `SO_ID.csv`.
@@ -32,7 +33,7 @@
 
 ## 4. Bằng chứng
 
-- Bản gốc cá nhân: `nop_bai/p2/goc/4.json` (Phase 1 khúc 11–16 do Trinh gán: `nop_bai/p1/goc/4.json`)
+- Bản gốc cá nhân: `nop_bai/p2/goc/4.json` (Phase 1 khúc 11–16 : `nop_bai/p1/goc/4.json`)
 - Bản sau sửa: `nop_bai/p2/4.json`
 - Ghi nhận khác: `KIEM_CHEO.md` (dòng người kiểm 4 → 5), `QUYET_DINH.md` #8, #10, `SO_ID.csv`, `TEAM.md`
 
