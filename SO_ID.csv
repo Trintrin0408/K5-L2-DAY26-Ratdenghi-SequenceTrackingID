@@ -1,1 +1,20 @@
 gid,lop,mo_ta,frame_dau,frame_cuoi,nguoi_cap
+1,Truck,xe tai thung trang do giua duong cung chieu,0,24,1
+2,Car,xe con xanh reu do le trai gan nhat (x~15.7 y~6.2),0,16,1
+3,Car,xe con den do le trai thu 2 (x~24.2 y~6.2),0,20,1
+4,Pedestrian,nguoi di bo via he phai nhom gan - ao nau ngoai cung phai (x~11.4 y~-8.2),0,16,1
+5,Pedestrian,nguoi di bo via he phai nhom gan - ao xam thu 2 tu phai (x~11.9 y~-7.5),0,16,1
+6,Pedestrian,nguoi di bo via he phai nhom gan - ao nau toc dai giua (x~11.9 y~-6.9),0,16,1
+7,Pedestrian,nguoi di bo via he phai nhom gan - ao khoac den (x~11.7 y~-6.0),0,16,1
+8,Pedestrian,nguoi di bo via he phai nhom gan - ao trang ben trai nhom (x~11.9 y~-5.0),0,16,1
+9,Pedestrian,nguoi di bo ao trang di xa hon via he phai (x~19.6 y~-9.2),0,16,1
+10,Cyclist,nguoi di xe dap nguoc chieu lan trai (x~27.0 y~4.1),3,16,1
+11,Van,xe van xanh dam nguoc chieu lan trai (x~38.3 y~3.5),3,24,1
+12,Pedestrian,nguoi di bo via he trai gan xe den thu 2 - trong (x~21.6 y~8.0),3,20,1
+13,Pedestrian,nguoi di bo via he trai gan xe den thu 2 - ngoai (x~21.7 y~8.6),3,24,1
+14,Pedestrian,nguoi di bo via he phai nhom xa - gan duong (x~34.9 y~-3.8),3,24,1
+15,Pedestrian,nguoi di bo via he phai nhom xa - giua (x~35.4 y~-4.7),3,24,1
+16,Pedestrian,nguoi di bo via he phai nhom xa - ngoai (x~35.3 y~-5.2),3,24,1
+17,Car,xe con den do le trai thu 3 (x~31.6 y~6.4),8,24,3
+18,Car,xe con do le trai thu 4 xa nhat (x~39.2 y~5.8),18,24,5
+19,Pedestrian,nguoi di bo via he trai gan xe den (x~21.1->23.3 y~7.2->6.5),21,24,5
