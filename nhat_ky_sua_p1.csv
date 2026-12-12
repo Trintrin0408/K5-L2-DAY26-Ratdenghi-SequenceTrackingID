@@ -1,0 +1,30 @@
+﻿frame,nguoi_bi_sua,viec,vat,chi_tiet
+3,2,chinh kich thuoc,Pedestrian x=12.7 y=-6.0,0.85x0.63x1.92 -> 0.50x0.54x1.81 (5 frame)
+3,1,chinh kich thuoc,Pedestrian x=12.9 y=-6.8,0.52x0.48x1.83 -> 0.71x0.60x1.84 (4 frame)
+3,2,chinh kich thuoc,Pedestrian x=20.4 y=-9.2,0.89x0.82x1.90 -> 0.60x0.53x1.87 (1 frame)
+3,2,chinh kich thuoc,Pedestrian x=12.8 y=-7.5,0.75x0.66x1.88 -> 0.60x0.58x1.79 (5 frame)
+3,2,chinh kich thuoc,Pedestrian x=12.3 y=-8.3,0.67x0.70x1.68 -> 0.56x0.52x1.69 (5 frame)
+3,2,chinh kich thuoc,Pedestrian x=12.8 y=-5.1,0.88x0.82x1.84 -> 0.57x0.54x1.78 (5 frame)
+3,2,doi lop Van->Truck,x=28.0 y=0.3,"5 frame [3, 4, 5, 6, 7]"
+3,1,chinh kich thuoc,Car x=24.1 y=6.2,4.71x1.77x1.55 -> 3.79x1.84x1.60 (4 frame)
+3,1,bo sung khoi,Pedestrian x=35.3 y=-5.2,"chep tu nguoi 2; 41 diem, 35.6 m"
+3,1,bo sung khoi,Pedestrian x=34.9 y=-3.8,"chep tu nguoi 2; 36 diem, 35.1 m"
+3,1,bo sung khoi,Car x=38.3 y=3.5,"chep tu nguoi 2; 136 diem, 38.4 m"
+3,1,bo sung khoi,Cyclist x=27.0 y=4.1,"chep tu nguoi 2; 58 diem, 27.3 m"
+3,1,bo sung khoi,Pedestrian x=35.4 y=-4.7,"chep tu nguoi 2; 20 diem, 35.7 m"
+3,1,bo sung khoi,Pedestrian x=21.6 y=8.0,"chep tu nguoi 2; 38 diem, 23.1 m"
+3,1,bo sung khoi,Pedestrian x=21.7 y=8.6,"chep tu nguoi 2; 33 diem, 23.3 m"
+7,2,chinh kich thuoc,Pedestrian x=33.8 y=-5.2,0.84x0.69x1.76 -> 0.81x0.58x1.72 (5 frame)
+7,3,chinh kich thuoc,Pedestrian x=14.1 y=-6.7,0.75x0.63x1.90 -> 0.56x0.52x1.69 (5 frame)
+7,3,chinh kich thuoc,Pedestrian x=14.1 y=-6.1,0.64x0.66x1.90 -> 0.50x0.54x1.81 (5 frame)
+7,2,chinh kich thuoc,Pedestrian x=22.7 y=8.0,0.76x0.57x1.94 -> 0.56x0.56x1.67 (5 frame)
+7,3,chinh kich thuoc,Pedestrian x=33.6 y=-3.8,0.96x0.58x1.84 -> 0.74x0.70x1.75 (5 frame)
+7,3,chinh huong,x=33.6 y=-3.8,xoay -22 do theo huong di chuyen (5 frame)
+7,3,chinh kich thuoc,Pedestrian x=14.3 y=-5.0,1.08x0.77x1.90 -> 0.57x0.54x1.78 (5 frame)
+7,2,chinh kich thuoc,Pedestrian x=34.0 y=-4.5,0.73x0.45x1.69 -> 0.81x0.58x1.72 (5 frame)
+7,3,chinh huong,x=33.8 y=-4.7,xoay -15 do theo huong di chuyen (5 frame)
+7,2,bo sung khoi,Pedestrian x=21.4 y=-9.2,"chep tu nguoi 3; 11 diem, 23.3 m"
+7,2,bo sung khoi,Pedestrian x=13.7 y=-8.3,"chep tu nguoi 3; 198 diem, 16.0 m"
+7,2,bo sung khoi,Pedestrian x=14.1 y=-7.4,"chep tu nguoi 3; 219 diem, 16.0 m"
+3,1,dong bo khoi da bo sung,Pedestrian x=35.4 y=-4.7,theo kich thuoc moi cua nguoi 2
+3,1,dong bo khoi da bo sung,Pedestrian x=21.6 y=8.0,theo kich thuoc moi cua nguoi 2
