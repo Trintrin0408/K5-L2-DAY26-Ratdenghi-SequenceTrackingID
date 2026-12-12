@@ -38,4 +38,8 @@
 
 ## 5. Tự đánh giá và bài học rút ra
 
-...
+- **Làm tốt:** Trong vai QC, mình bắt được các lỗi ảnh hưởng nhiều frame: Truck vượt 40 m ở 8 frame (17–24), Car bị Van che rồi hiện lại nhưng bị sót ở frame 23–24, và khối người đi bộ không có điểm LiDAR (nhóm bỏ được `gid` 19 sai). Biên bản `KIEM_CHEO.md` giúp cả nhóm theo dõi lỗi nào đã sửa, lỗi nào chưa.
+- **Chưa tốt:** Mình gán nhầm khúc 0–3 vì xem bản lộ trình HTML cũ, không để ý Trinh đã đổi thứ tự STT. Trinh phải gán thêm khúc 11–16 thay mình.
+- **Bài học phối hợp:** Lần sau, trước khi gán, mình sẽ nhắn vào nhóm khúc mình làm để mọi người xác nhận rồi mới bắt đầu.
+- **Bài học gán nhãn:** Mình mở CVAT ở frame 21 và thấy khối người đi bộ ở x≈21, y≈7,2 bên trong không có điểm LiDAR nào. Từ đó mình hiểu luật "từ 10 điểm trở lên" giúp loại khối gán nhầm vào chỗ trống, và vật bị che hẳn rồi hiện lại (như Car `gid` 3) phải giữ một Track, bật Occluded thay vì bỏ sót hay cấp `gid` mới.
+- **Dùng AI:** Mình dùng AI đọc số liệu point cloud trong tệp của Sang (số điểm trong khối, khoảng cách, kích thước, góc nghiêng) để rà lỗi, sau đó tự mở CVAT kiểm lại trước khi ghi vào biên bản.
