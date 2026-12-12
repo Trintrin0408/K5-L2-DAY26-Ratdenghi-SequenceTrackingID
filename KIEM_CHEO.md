@@ -1,4 +1,27 @@
 # Biên bản kiểm chéo
 
+Nguồn: `khac_biet_p1.csv` lần ghép đầu (56 dòng, 12/12 20:29) và `khac_biet_p2.csv`; kiểm thêm số điểm LiDAR trong từng khối Phase 2. Sửa bằng công cụ có Lab Coach đồng ý, chi tiết từng thay đổi trong `nhat_ky_sua_p1.csv`. Phase 1 đã sửa xong trước commit `Phase 1` (`cf775c4`).
+
 | Phase | Người kiểm → chủ khúc | Frame | Vật | Vấn đề | Đã sửa |
 |---|---|---|---|---|---|
+| P1 | 1 → 2 | 3 | Xe lớn làn giữa (`gid` 1) | Khác lớp: Truck / Van | Có: khúc 3–7 đổi thành Truck (`QUYET_DINH` #2) |
+| P1 | 1 → 2 | 3 | 7 vật: 4 Pedestrian (x≈35 và x≈21,6), 1 Car x≈38,3, 1 Cyclist x≈27 | Chỉ người 2 gán | Có: bổ sung vào khúc 0–3 (đủ ≥ 10 điểm, ≤ 40 m) |
+| P1 | 1 → 2 | 3 | 6 Pedestrian cụm x≈12–13 và x≈20; Car đỗ x≈24,1 | Kích thước lệch quá 15% | Có: thống nhất theo bản gần bảng kích thước, áp cho cả chuỗi frame |
+| P1 | 2 → 3 | 7 | Xe lớn làn giữa (`gid` 1) | Khác lớp: Van / Truck | Có: khúc 3–7 đổi thành Truck |
+| P1 | 2 → 3 | 7 | 3 Pedestrian (x≈13,7–21,4, y≈−7,4 đến −9,2) | Chỉ người 3 gán | Có: bổ sung vào khúc 3–7 |
+| P1 | 2 → 3 | 7 | 7 Pedestrian cụm x≈14 và x≈34 | Kích thước lệch quá 15% (5), hướng lệch quá 15° (2) | Có: kích thước thống nhất; hướng xoay theo hướng di chuyển |
+| P1 | 3 → 4 | 11 | 9 Pedestrian cụm x≈15, x≈23 và x≈32 | Kích thước lệch quá 15% | Có: khúc 11–16 theo kích thước khúc 7–11 |
+| P1 | 3 → 4 | 11 | Car đỗ x≈31,6, y≈6,4 (`gid` 17) | Chỉ người 3 gán | Có: bổ sung vào khúc 11–16 |
+| P1 | 4 → 5 | 16 | 8 vật: 6 Pedestrian x≈16–24, Car x≈15,4, Cyclist x≈13,1 | Chỉ người 4 gán | Có: bổ sung vào khúc 16–24 |
+| P1 | 4 → 5 | 16 | Xe đỗ x≈23,4, y≈6,5 (`gid` 3) | Khác lớp: Car / Pedestrian | Có: khúc 16–24 đổi thành Car (`QUYET_DINH` #1) |
+| P1 | 4 → 5 | 16 | Xe ngược chiều (`gid` 11) | Car / Van, khối khúc 11–16 nằm sau xe 0,9–2,5 m ở frame 13–16 | Có: đổi thành Van ở mọi khúc (`QUYET_DINH` #4), dời khối frame 13–16 về đám điểm |
+| P1 | 4 → 5 | 16 | Truck (`gid` 1), 4 Pedestrian, Van | Kích thước lệch quá 15% | Có: Truck dài 6,15 m (`QUYET_DINH` #3), còn lại theo khúc 11–16 |
+| P2 | 1 → 2 | 4 | Pedestrian `gid` 9 | Chỉ còn ~3 điểm, giữa Track | Có: bật Occluded ở frame 4, keyframe frame 5 bỏ Occluded (`QUYET_DINH` #9) |
+| P2 | 1 → 2 | 4–6 | Pedestrian `gid` 4 và 9 | Bật Occluded dù còn 39–166 điểm | Có: bỏ Occluded |
+| P2 | 2 → 3 | 3–11 | Mọi Track khúc 3–7 và 7–11 | Kích thước đổi giữa frame gối | Có: một kích thước cho mỗi `gid` trên cả chuỗi |
+| P2 | 3 → 4 | 8–24 | `gid` 17 (Car đỗ x≈31) | Không có khối frame 12–20 (Phase 1 thiếu) | Không, phát hiện sau mốc Phase 1 |
+| P2 | 3 → 4 | 3–20 | `gid` 13 | `SO_ID.csv` ghi frame cuối 24, thực tế 20 | Có: sửa `SO_ID.csv` |
+| P2 | 4 → 5 | 21–24 | Pedestrian `gid` 19 (x≈21–23, y≈6,5–7,2) | 0–5 điểm LiDAR, dưới ngưỡng 10 điểm | Không: giữ theo chủ trương hạn chế xóa, chờ Sang xác nhận |
+| P2 | 4 → 5 | 16–24 | Khúc 16–24 | Giá trị thuộc tính lỗi `c?` | Có: đổi thành `có` |
+| P2 | 5 → 1 | 3 | Pedestrian `gid` 4, 6, 9, 13, 14 và Van `gid` 11 (bản Trinh tự làm) | Kích thước lệch quá 15% so với khúc 3–7 | Có: `nop_bai/p2/1.json` đồng bộ kích thước theo `gid`; `goc/1.json` giữ nguyên |
+| P2 | 5 → 1 | 0–2 | `gid` 10, 12–16 | Track bắt đầu từ frame 0, trong khi `SO_ID.csv` ghi frame đầu 3 | Không: chờ Trinh và Tiến thống nhất frame đầu |
